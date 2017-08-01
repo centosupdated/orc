@@ -1,17 +1,12 @@
 Name:		orc
-Version:	0.4.22
-Release:	5%{?dist}
+Version:	0.4.26
+Release:	1%{?dist}
 Summary:	The Oil Run-time Compiler
 
 Group:		System Environment/Libraries
 License:	BSD
 URL:		http://cgit.freedesktop.org/gstreamer/orc/
 Source0:        http://gstreamer.freedesktop.org/src/orc/%{name}-%{version}.tar.xz
-Patch0:		orc-selinux-tmplocation.patch
-Patch1:         0001-orcc-program-c-fix-64-bit-parameter-loading-loadpq-o.patch
-Patch2:         0001-test-limits-improve-test-without-target.patch
-Patch3:         0001-compiler-also-prefer-the-backup-function-when-no-tar.patch
-Patch4:         0001-executor-fix-load-of-parameters-smaller-than-64-bits.patch
 
 BuildRequires:	gtk-doc, libtool
 
@@ -54,11 +49,6 @@ The Orc compiler, to produce optimized code.
 
 %prep
 %setup -q
-%patch0 -p1 -b .selinux
-%patch1 -p1 -b .orc
-%patch2 -p1 -b .orc2
-%patch3 -p1 -b .orc3
-%patch4 -p1 -b .orc4
 NOCONFIGURE=1 autoreconf -vif
 
 
@@ -104,6 +94,11 @@ touch -r stamp-h1 %{buildroot}%{_includedir}/%{name}-0.4/orc/orc-stdint.h
 
 
 %changelog
+* Thu Mar 09 2017 Wim Taymans <wtaymans@redhat.com> - 0.4.26-1
+- Update to 0.4.26
+- Remove upstreamed patches
+- Resolves: #1430051
+
 * Thu Aug 13 2015 Wim Taymans <wtaymans@redhat.com> - 0.4.22-5
 - Run backup functions on s390x instead of emulation
 - Fix load of parameters smaller than 64 bits
@@ -208,7 +203,7 @@ Resolves: 1048890
 * Thu Aug 19 2010 Fabian Deutsch <fabiand@fedoraproject.org> - 0.4.7-1
 - Updated to 0.4.7.
 
-* Tue Jul 22 2010 Fabian Deutsch <fabiand@fedoraproject.org> - 0.4.6-1
+* Thu Jul 22 2010 Fabian Deutsch <fabiand@fedoraproject.org> - 0.4.6-1
 - Updated to 0.4.6.
 - New orc-bugreport added.
 
