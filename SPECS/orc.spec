@@ -1,12 +1,15 @@
 Name:		orc
 Version:	0.4.28
-Release:	2%{?dist}
+Release:	3%{?dist}
 Summary:	The Oil Run-time Compiler
 
 Group:		System Environment/Libraries
 License:	BSD
 URL:		http://cgit.freedesktop.org/gstreamer/orc/
 Source0:	http://gstreamer.freedesktop.org/src/orc/%{name}-%{version}.tar.xz
+
+# upstream patches
+Patch0:		0001-x86-add-endbr32-and-endbr64-instructions.patch
 
 BuildRequires:	gtk-doc, libtool
 
@@ -49,6 +52,7 @@ The Orc compiler, to produce optimized code.
 
 %prep
 %setup -q
+%patch0 -p1
 gtkdocize --copy
 NOCONFIGURE=1 autoreconf -vif
 
@@ -101,6 +105,10 @@ make check
 
 
 %changelog
+* Thu Sep 12 2019 Wim Taymans <wtaymans@redhat.com> 0.4.28-3
+- x86: add endbr32 and endbr64 instructions
+- Resolves: rhbz#1693292
+
 * Thu Feb 08 2018 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.28-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
